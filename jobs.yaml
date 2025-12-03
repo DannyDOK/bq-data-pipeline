@@ -1,0 +1,293 @@
+jobs:
+  - name: strada_non_logged_in_session
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/strada_non_logged_in_session.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2020-10-10"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "strada_non_logged_in_session"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y-%m-%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+  - name: strada_non_logged_in_session_ga4
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/strada_non_logged_in_session_ga4.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2023-09-01"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "strada_non_logged_in_session_ga4"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y-%m-%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+  - name: strada_onsitesignups_daily_ga4
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/strada_onsitesignups_daily_ga4.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2024-07-17"
+#      end_date: "2022-12-10"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "strada_onsitesignups_daily_ga4"
+#      truncate_window: 30
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y-%m-%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+  - name: strada_partnersignups_ga4
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/strada_partnersignups_ga4.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2024-07-17"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "strada_partnersignups_ga4"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y-%m-%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+  - name: strada_client_geo_location_ga4
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/strada_client_geo_location_ga4.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2023-06-01"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "strada_client_geo_location_ga4"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y%m%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+  - name: ga_web_app_user_org_first_checkout_events_long_raw
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/ga_web_app_user_org_first_checkout_events_long_raw.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2023-06-01"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "ga_web_app_user_org_first_checkout_events_long_raw"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y-%m-%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+#  - name: strada_onsitesignups_daily
+#    source:
+#      name: "bigquery"
+#      sql_file: "query/bq/strada_onsitesignups_daily.sql"
+#      watermark:
+#        name: "signupdatelocal"
+#        data_type: "datetime"
+#      start_date: "2020-01-01"
+##      end_date: "2022-12-10"
+#    destination:
+#      name: "snowflake"
+#      database: "DIGITAL_MARKET_EGRESS_"
+#      schema: "INGRESS"
+#      table_name: "strada_onsitesignups_daily"
+##      truncate_window: 30
+#      s3: "digital-data-eng-storage-integration-env-ishz"
+#      watermark: "SIGNUP_DATE_LOCAL"
+#      watermark_pattern: "%Y-%m-%d"
+#      reload: True
+#      partition: True
+#      partition_column: "signupdatelocal"
+
+  - name: strada_client_geo_location
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/strada_client_geo_location.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2021-01-01"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "strada_client_geo_location"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y%m%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+  - name: strada_partnersignups
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/strada_partnersignups.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2023-01-01"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "strada_partnersignups"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y-%m-%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+  - name: historic_strada_partnersignups
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/strada_partnersignups.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2021-01-01"
+      end_date: "2022-12-31"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "historic_strada_partnersignups"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y-%m-%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+  - name: experiment_assignment_ga4
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/experiment_assignment_ga4.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2024-01-01"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "experiment_assignment_ga4"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "date"
+      watermark_pattern: "%Y%m%d"
+      reload: False
+      partition: True
+      partition_column: "date"
+
+  - name: pdu_page_views_ga4
+    source:
+      name: "bigquery"
+      sql_file: "query/bq/pdu_page_views_ga4.sql"
+      watermark:
+        name: "_TABLE_SUFFIX"
+        data_type: "string"
+        pattern: "%Y%m%d"
+      start_date: "2024-07-15"
+    destination:
+      name: "snowflake"
+      database: "DIGITAL_MARKET_EGRESS_"
+      schema: "INGRESS"
+      table_name: "pdu_pageviews_ga4"
+      s3: "digital-data-eng-storage-integration-env-ishz"
+      watermark: "first_view_date"
+      watermark_pattern: "%Y%m%d"
+      reload: False
+      partition: True
+      partition_column: "first_view_date"
+
+#  - name: strada_onsitesignups
+#    source:
+#      name: "bigquery"
+#      sql_file: "query/bq/strada_onsitesignups.sql"
+#      watermark:
+#        name: "signupdatelocal"
+#        data_type: "datetime"
+#      start_date: "2022-12-05"
+##      end_date: "2022-12-10"
+#    destination:
+#      name: "snowflake"
+#      database: "DIGITAL_MARKET_SANDBOX"
+#      schema: "INGRESS"
+#      table_name: "strada_onsitesignups"
+#      truncate_window: 200
+#      watermark: "signupdatelocal"
+#      watermark_pattern: "%Y-%m-%d"
+#      reload: False
+
+#  - name: strada_funnelio_export
+#    source:
+#      name: "bigquery"
+#      sql_file: "query/bq/strada_funnelio_export.sql"
+#      watermark:
+#        name: "date"
+#        data_type: "date"
+#      start_date: "2020-01-01"
+##      end_date: "2022-12-10"
+#    destination:
+#      name: "snowflake"
+#      database: "DIGITAL_MARKET_SANDBOX"
+#      schema: "INGRESS"
+#      table_name: "strada_funnelio_export"
+#      watermark: "date"
+#      watermark_pattern: "%Y-%m-%d"
+#      reload: False

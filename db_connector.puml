@@ -1,0 +1,76 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class BaseDb{
+-authenticate()
++pull_data()
++push_data()
++run_query()
+}
+
+class AnalystDbConnector {
+-dsn
+-engine
+-cursor
+-authenticate()
++pull_data()
++push_data()
++run_query()
++table_exists()
+}
+
+class BigQueryConnector {
+-auth_json
+-client
+-authenticate()
++pull_data()
++push_data()
++run_query()
+}
+
+class SnowflakeConnector {
+-authenticate()
++pull_data()
++push_data()
++run_query()
+}
+
+BaseDb <|-- AnalystDbConnector
+BaseDb <|-- BigQueryConnector
+BaseDb <|-- SnowflakeConnector
+
+class DbFactory{}
+
+DbFactory "creates" --> BaseDb
+
+class Source {
++db_connector
++sql_file
++watermark
++start_date
++end_date
++get_data()
+-get_end_date()
+-get_date_range()
+-get_watermark_format()
+-parse_query()
+}
+
+class Destination {
++db_connector
++schema
++table
++reload
++truncate_window
++watermark
++load_data()
+-delete_data()
+-reload_data
+-create_table()
+-get_table_header()
+}
+
+Source ..> DbFactory
+Destination ..> DbFactory
+
+@enduml
